@@ -17,7 +17,7 @@
 
 * ユーザーが保存しているサブスクリプションサービス
 
-|  パス名  | /user_profile/v1/users/{uid}/subscribed_services/{id}   |
+|  パス名  | /user_profile/v1/users/{uid}/subscribed_services/{id}     |
 | :------: | --------------------------------------------------------- |
 |  `read`  | Authenticationにより付与された自身の`uid`配下の場合は許可 |
 | `create` | Authenticationにより付与された自身の`uid`配下の場合は許可 |
@@ -26,18 +26,36 @@
 
 * 既存のサブスクリプションサービス
 
-|  パス名  | /subscription_services/v1/services/{id} |
-| :------: | --------------------------------------- |
-|  `read`  | 誰でも参照可能                          |
-| `create` | 許可しない                              |
-| `update` | 許可しない                              |
-| `delete` | 許可しない                              |
+|  パス名  | /subscription_services/v1/services/{id}    |
+| :------: | ------------------------------------------ |
+|  `read`  | Authenticationにより認証されている場合許可 |
+| `create` | 許可しない                                 |
+| `update` | 許可しない                                 |
+| `delete` | 許可しない                                 |
+
+* 既存のサブスクリプションサービスのプラン
+
+|  パス名  | /subscription_services/v1/services/{id}/plans{planDocId} |
+| :------: | --------------------------------------------- |
+|  `read`  | Authenticationにより認証されている場合許可    |
+| `create` | 許可しない                                    |
+| `update` | 許可しない                                    |
+| `delete` | 許可しない                                    |
 
 * サブスクリプションサービスのカテゴリー
 
-|  パス名  | /subscription_services/v1/categories/{id} |
-| :------: | ----------------------------------------- |
-|  `read`  | 誰でも参照可能                            |
-| `create` | 許可しない                                |
-| `update` | 許可しない                                |
-| `delete` | 許可しない                                |
+|  パス名  | /subscription_services/v1/categories/{id}  |
+| :------: | ------------------------------------------ |
+|  `read`  | Authenticationにより認証されている場合許可 |
+| `create` | 許可しない                                 |
+| `update` | 許可しない                                 |
+| `delete` | 許可しない                                 |
+
+* お知らせバナー
+
+|  パス名  | /announcement/v1/banners/{id}  |
+| :------: | ------------------------------------------ |
+|  `read`  | Authenticationにより認証されている場合許可 |
+| `create` | 許可しない                                 |
+| `update` | 許可しない                                 |
+| `delete` | 許可しない                                 |
